@@ -97,6 +97,8 @@ def fade_edges(a, px):
 def main():
     folder = os.path.expanduser(sys.argv[1] if len(sys.argv) > 1 else "~/Downloads")
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
+    # assets/ is split into folders: a picture that is already there is replaced in place, a new one lands in assets/ itself
+    homes = {f: d for d, _, files in os.walk(out) for f in files}
     for start, name, mode, opt in ART:
         try:
             im = load(folder, start)
@@ -117,7 +119,7 @@ def main():
         if opt.get("fade"):
             a = fade_edges(a, opt["fade"])
         res = np.dstack([np.clip(rgb, 0, 255), np.clip(a, 0, 1) * 255]).astype(np.uint8)
-        Image.fromarray(res).save(os.path.join(out, name + ".png"))
+        Image.fromarray(res).save(os.path.join(homes.get(name + ".png", out), name + ".png"))
         print("%-16s %-9s %s" % (name, mode, res.shape[1::-1]))
 
 main()

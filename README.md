@@ -33,9 +33,23 @@ Works on Windows, macOS and Linux.
 
 Phones and tablets get on-screen buttons.
 
-## Code
+## Project structure
 
-[STRUCTURE.md](STRUCTURE.md): what lives where. [PHYSICS.md](PHYSICS.md): how the car works.
+```
+roadster-v1/
+├── car/        the car: body, wheels, thrusters, fans, canopy, spoiler
+├── track/      the endless road and everything on it
+├── world/      game scene, worlds, sky, camera
+├── ui/         menu, HUD, title cards, touch buttons
+├── systems/    settings, progress, sound
+├── assets/     pictures, audio, fonts
+├── docs/       guides, plan, story
+└── tools/      scripts that prepare art and sound
+```
+
+The game starts at `ui/menu.tscn`; driving happens in `world/node_2d.tscn`.
+
+More detail: [how the code works](docs/STRUCTURE.md) and [how the car's physics works](docs/PHYSICS.md).
 
 ---
 A fan project, not affiliated with Tesla or SpaceX.
